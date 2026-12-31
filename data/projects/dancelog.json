@@ -1,0 +1,39 @@
+{
+  "slug": "dancelog",
+  "name": "DanceLog",
+  "status": "live",
+  "platform": "iOS",
+  "oneLiner": "一键记录的本地优先舞蹈日志",
+  "abilities": ["痛点分析", "版本迭代管理", "用户体验设计", "逻辑性"],
+  "kpis": [
+    { "label": "下载", "value": "42" },
+    { "label": "曝光", "value": "539" },
+    { "label": "转化率", "value": "2.97%" },
+    { "label": "下载占比", "value": "82%" }
+  ],
+  "pain": "1.0 版本真机使用后暴露四处信任冲突：主控件阴影像错位矩形、长按拖拽松手仍触发按钮、三卡轮播快速移动出现空隙重影、声音触觉动画与状态不同步。根因：把静态三卡布局当成了连续交互控件。",
+  "process": [
+    "用真实深度层替换越界阴影",
+    "显式追踪 dragging / momentum，拖拽时抑制按钮动作",
+    "围绕焦点日渲染 ±7 天缓冲",
+    "移动期保持卡片紧凑，spring 停稳后焦点日再放大",
+    "声音 / 触觉 / 动画与真实对齐状态对齐",
+    "用「状态→卡片处理→交互规则→用户价值」四列决策表固化模型"
+  ],
+  "optimization": [
+    { "before": "四处表面修补，问题此起彼伏", "after": "一套自洽交互模型：一键记录可信、快速浏览不误触" }
+  ],
+  "result": "2026-08-06 上架 v1.1.0。90 天真实数据：42 次下载、539 次曝光、2.97% 转化率，占全部 App 下载的 82%——三款 App 中唯一验证出正向转化信号。",
+  "evidence": [
+    { "label": "App Store", "url": "https://apps.apple.com/us/app/dance-log/id6795164130", "external": true }
+  ],
+  "appendix": [
+    { "title": "版本对照", "text": "1.0 → 1.1：四处信任冲突逐条修复，配 before / after 截图。" },
+    { "title": "交互模型", "text": "状态 → 卡片处理 → 交互规则 → 用户价值，四列决策表。" },
+    { "title": "技术栈", "text": "SwiftUI + DanceLogCore + 版本化本地 JSON，无账号 / 无云 / 无埋点。" }
+  ],
+  "screenshots": [
+    { "src": "images/dancelog/dancelog-home-card.png", "alt": "DanceLog 首页卡片", "caption": "首页卡片" },
+    { "src": "images/dancelog/dancelog-log-lit.png", "alt": "DanceLog 记录点亮状态", "caption": "记录点亮状态" }
+  ]
+}

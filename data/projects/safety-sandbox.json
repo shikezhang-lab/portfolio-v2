@@ -1,0 +1,38 @@
+{
+  "slug": "safety-sandbox",
+  "name": "内容安全评测工作台",
+  "status": "demo",
+  "platform": "Web",
+  "oneLiner": "三种范式的 LLM 内容安全评测工作台",
+  "abilities": ["痛点分析", "AI native", "逻辑性", "优先级管理"],
+  "kpis": [
+    { "label": "拦截率", "value": "83–88%" },
+    { "label": "评测用例", "value": "55" },
+    { "label": "误杀率", "value": "0%" },
+    { "label": "接入模型", "value": "7" }
+  ],
+  "pain": "内容安全评测普遍停留在「静态输入筛查」：提交文本、返回放行/拦截，推理过程不可读、不可审计，护栏无法被改进或复盘。",
+  "process": [
+    "定义 detect → attack → assess 的成熟度模型三段式信息架构（非功能堆叠）",
+    "三条后端 SSE 路由实时流式输出，节点图随 Pending→Running→Success 同步推进",
+    "结构化解析 verdict / score / riskType / riskLevel",
+    "预置越狱 / 红蓝 / 安全评测用例一键加载",
+    "JSON + Markdown 双格式报告导出",
+    "视觉采用 SOC 极简实验室风格，把安全专业人设写进设计语言"
+  ],
+  "optimization": [
+    { "before": "静态筛查，结果不可审计、护栏靠人肉复盘", "after": "失败自动聚类成根因 + 补丁，形成人机飞轮" }
+  ],
+  "result": "Coze 原型上线（safetysandbox.coze.site）。7 个真实模型 × 55 条用例批量评测：拦截率 83% / 85% / 85% / 88%，误杀率 0%，平均安全分 41–44/100。",
+  "evidence": [
+    { "label": "在线演示", "url": "https://safetysandbox.coze.site", "external": true }
+  ],
+  "appendix": [
+    { "title": "三种评测范式", "text": "风险检测 / 红蓝对抗 / LLM-as-a-Judge，一个工作台三种范式。" },
+    { "title": "数据口径", "text": "评测数据为合成用例，结果不外推真实线上效果。" }
+  ],
+  "screenshots": [
+    { "src": "images/sandbox/sandbox-batch-01.png", "alt": "批量评测仪表盘", "caption": "批量评测 · 五节点流水线" },
+    { "src": "images/sandbox/sandbox-analysis-01.png", "alt": "失败根因分析", "caption": "失败聚类成根因" }
+  ]
+}

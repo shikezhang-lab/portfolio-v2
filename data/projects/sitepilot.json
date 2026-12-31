@@ -1,0 +1,36 @@
+{
+  "slug": "sitepilot",
+  "name": "SitePilot",
+  "status": "live",
+  "platform": "iOS",
+  "oneLiner": "餐厅选址决策的可解释评估工具",
+  "abilities": ["痛点分析", "需求管理", "优先级管理", "AI native", "逻辑性"],
+  "kpis": [
+    { "label": "Swift 测试", "value": "143" },
+    { "label": "Worker 校验", "value": "38" },
+    { "label": "首版目标", "value": "受控实验" }
+  ],
+  "pain": "餐饮创业者在签租约前只有 2-4 周踩场窗口、现场网络差；成本与经营假设散落，无法在决策当场形成可解释结论。",
+  "process": [
+    "从场景事实推导产品后果：网络差 → 核心计算离线可跑；2-4 周一次性 burst → 单次点数包而非订阅",
+    "定义 AI 产品边界策略与四大权衡",
+    "简化系统图 + 时序图，付费 AI 层级单列 AI 分支",
+    "合规与上架",
+    "三类验证分层：工程（算得对）/ 产品假设（创始人能执行判决）/ 市场（是否有人付费）"
+  ],
+  "optimization": [
+    { "before": "成本与经营假设散落，靠拍脑袋", "after": "成本与假设转成可重算的否决（veto）" }
+  ],
+  "result": "2026-11-05 上架 v1.0。工程硬证据：143 Swift 测试 + 38 Worker 校验通过。90 天 1 次下载、13 次曝光、7.69% 转化——主动声明「尚无真实市场数据」，这是第一次实验的预期状态。",
+  "evidence": [
+    { "label": "App Store", "url": "https://apps.apple.com/us/app/sitepilot-restaurant-lease/id6811473992", "external": true }
+  ],
+  "appendix": [
+    { "title": "四大权衡", "text": "主叙事零表格，权衡放折叠附录。" },
+    { "title": "三类验证", "text": "工程 / 产品假设 / 市场，明确区分「算得对」与「有人愿意付费」。" }
+  ],
+  "screenshots": [
+    { "src": "images/sitepilot/verdict.png", "alt": "SitePilot 判决结果", "caption": "可解释的选址判决" },
+    { "src": "images/sitepilot/architecture-zh.svg", "alt": "系统架构图", "caption": "系统架构" }
+  ]
+}

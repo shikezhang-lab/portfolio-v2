@@ -1,0 +1,36 @@
+{
+  "slug": "freestyle",
+  "name": "Freestyle Challenge",
+  "status": "live",
+  "platform": "iOS",
+  "oneLiner": "可审计的 AI 本地音乐资产链",
+  "abilities": ["痛点分析", "需求管理", "AI native", "逻辑性"],
+  "kpis": [
+    { "label": "下载", "value": "8" },
+    { "label": "曝光", "value": "356" },
+    { "label": "转化率", "value": "0.84%" }
+  ],
+  "pain": "AI 生成的本地音乐绕开了版权风险，但平台审核仍需要显式的归属声明与技术溯源。「代码写好」不等于「可被审核」。",
+  "process": [
+    "PRD 明确用户流 / 非目标 / 权限 / 失败处理 / 隐私 / 验收标准",
+    "挑战系统建模 style / beat / focus / restriction / duration / difficulty + 可复现 seed",
+    "四选一决策表评估音乐方案，选「共享安全 DSP + 定制编排」",
+    "建「源→渲染→资产→完整性→声明」五段可审计链",
+    "相机与节拍同步录制，视频 / 音频 / 叠加导出"
+  ],
+  "optimization": [
+    { "before": "AI 音乐无溯源，审核拿不到归属证据", "after": "技术溯源 + 人工声明双轨，形成可审核的资产链" }
+  ],
+  "result": "2026-08-24 上架美区 v1.1。90 天真实数据：8 次下载、356 次曝光、0.84% 转化率（转化统计覆盖 8 天）。",
+  "evidence": [
+    { "label": "App Store", "url": "https://apps.apple.com/us/app/freestyle-dance-challenge/id6796975099", "external": true }
+  ],
+  "appendix": [
+    { "title": "五段可审计链", "text": "源（渲染代码+配置+seed）→ 渲染（确定性本地生成）→ 资产（WAV/AAC/cue sheet）→ 完整性（hash+版本化 manifest）→ 声明（人工签署权利声明）。" },
+    { "title": "音乐方案决策", "text": "商用音乐 / 采样包 / 云端生成 / 共享安全 DSP，四选一决策表。" }
+  ],
+  "screenshots": [
+    { "src": "images/freestyle/freestyle-home-card.png", "alt": "Freestyle 首页卡片", "caption": "首页卡片" },
+    { "src": "images/freestyle/freestyle-release-evidence.png", "alt": "五段溯源证据链", "caption": "五段溯源证据链" }
+  ]
+}

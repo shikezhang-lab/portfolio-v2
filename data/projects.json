@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "slug": "ocr-product",
+      "name": "OCR 产品线重构与孵化",
+      "status": "case",
+      "platform": "B端 · 云服务",
+      "oneLiner": "视觉模型产品线：从行业腰部到市场头部",
+      "kpi": "营收 +120%"
+    },
+    {
+      "slug": "dancelog",
+      "name": "DanceLog",
+      "status": "live",
+      "platform": "iOS",
+      "oneLiner": "一键记录的本地优先舞蹈日志",
+      "kpi": "42 下载 · 转化 2.97%"
+    },
+    {
+      "slug": "freestyle",
+      "name": "Freestyle Challenge",
+      "status": "live",
+      "platform": "iOS",
+      "oneLiner": "可审计的 AI 本地音乐资产链",
+      "kpi": "8 下载 · 转化 0.84%"
+    },
+    {
+      "slug": "sitepilot",
+      "name": "SitePilot",
+      "status": "live",
+      "platform": "iOS",
+      "oneLiner": "餐厅选址决策的可解释评估工具",
+      "kpi": "143 测试 · 受控实验"
+    },
+    {
+      "slug": "qa-assistant",
+      "name": "QA 助手",
+      "status": "live",
+      "platform": "Web",
+      "oneLiner": "只说有据可查的话的作品集问答助手",
+      "kpi": "TAR 8/10"
+    },
+    {
+      "slug": "safety-sandbox",
+      "name": "内容安全评测工作台",
+      "status": "demo",
+      "platform": "Web",
+      "oneLiner": "三种范式的 LLM 内容安全评测工作台",
+      "kpi": "55 用例 · 误杀 0%"
+    },
+    {
+      "slug": "xhs-workflow",
+      "name": "小红书图文工作流",
+      "status": "wip",
+      "platform": "工作流",
+      "oneLiner": "AI 产品雷达「ShipLog」选题分析工作流",
+      "kpi": "12 案例 · 8 阶段"
+    }
+  ]
+}
