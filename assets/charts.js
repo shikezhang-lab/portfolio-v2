@@ -78,7 +78,8 @@
     if (maxVal === 0) maxVal = 1;
 
     var W = container.clientWidth || 680;
-    var padL = 40, padR = 12, padT = 12, padB = 26;
+    var vm = opts.versionMark;
+    var padL = 40, padR = 16, padT = (vm ? 30 : 12), padB = 26;
     var plotW = W - padL - padR, plotH = height - padT - padB;
     var xAt = function (k) { return padL + (N === 1 ? plotW / 2 : (k / (N - 1)) * plotW); };
     var yAt = function (v) { return padT + plotH - (v / maxVal) * plotH; };
@@ -112,6 +113,17 @@
       svg.appendChild(node('path', { d: areaPath, fill: g.s.color, opacity: 0.08, stroke: 'none' }));
       svg.appendChild(node('path', { d: g.d, fill: 'none', stroke: g.s.color, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     });
+
+    if (vm && vm.at >= 0 && vm.at < N) {
+      var vx = xAt(vm.at);
+      svg.appendChild(node('line', { x1: vx, y1: padT, x2: vx, y2: padT + plotH, stroke: '#8a5420', 'stroke-width': 1, 'stroke-dasharray': '4,3' }));
+      var tl = node('text', { x: vx - 8, y: 12, 'text-anchor': 'end', 'font-size': 10, fill: '#8a5420', 'font-weight': '700' });
+      tl.textContent = vm.before;
+      svg.appendChild(tl);
+      var tr = node('text', { x: vx + 8, y: 12, 'text-anchor': 'start', 'font-size': 10, fill: '#8a5420', 'font-weight': '700' });
+      tr.textContent = vm.after;
+      svg.appendChild(tr);
+    }
 
     var hoverLine = node('line', { y1: padT, y2: padT + plotH, stroke: '#c8d1da', 'stroke-width': 1, 'stroke-dasharray': '3,3', visibility: 'hidden' });
     svg.appendChild(hoverLine);

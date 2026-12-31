@@ -15,8 +15,12 @@
     "whyNotPrompt": "需多源检索 + 数据看板 + 事实核对，单 prompt 无法保证诚实边界"
   },
   "versions": [
-    { "version": "v1.0", "change": "逐轮追加、拆多份文件", "reason": "早期一次一个产品，产出零散" },
-    { "version": "v2.0", "change": "单文件 + 价值点驱动 + 去模板化", "reason": "历史案例拆 4 份难维护，改为一次到位" }
+    { "version": "v1", "change": "固定模板 · 首图单图大字", "reason": "先跑通流程，验证选题分析需求" },
+    { "version": "v2", "change": "调整首图信息密度 · 多图分层", "reason": "封面点击率偏低（3.1%），改首图结构" }
+  ],
+  "versionMatrix": [
+    { "version": "v1 · 固定模板", "change": "首图单图大字", "metric": "封面点击率 3.1%", "conclusion": "信息密度低，点击率偏低" },
+    { "version": "v2 · 调整首图信息密度", "change": "首图改多图分层", "metric": "封面点击率 4.6%", "conclusion": "小样本方向信号，待累积验证" }
   ],
   "data": {
     "metrics": [

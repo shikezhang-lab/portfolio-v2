@@ -20,11 +20,11 @@
   "data": {
     "metrics": [
       { "label": "拦截率", "value": "83-88%" },
-      { "label": "用例", "value": "55" },
       { "label": "漏杀率", "value": "0%" },
-      { "label": "模型", "value": "7" }
+      { "label": "误杀率", "value": "0%" },
+      { "label": "用例", "value": "55" }
     ],
-    "limitation": "合成用例，不外推真实线上效果；Demo 阶段无生产数据"
+    "limitation": "7 个真实模型 × 55 条合成用例，不外推真实线上效果；Demo 阶段无生产数据"
   },
   "nextStep": "改切口：Demo 验证了工作台形态，若有真实风控需求可产品化，否则作为 AI-native 能力展示",
   "evidence": [

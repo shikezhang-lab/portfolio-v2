@@ -16,7 +16,7 @@
   },
   "versions": [
     { "version": "v1.0", "change": "两个独立 App：DanceLog 记录 + Freestyle 挑战", "reason": "分别验证「记录」与「挑战」两个需求假设" },
-    { "version": "v1.1", "change": "记录 App 砍静态轮播，改深度层 + 拖拽追踪状态机", "reason": "真机暴露误触 / 重影 / 触觉不同步" },
+    { "version": "v1.1", "change": "去掉轮播卡片，改为单页拖拽切换 + 触觉对齐", "reason": "真机用起来会误触、卡片切换有重影、振动和画面不同步" },
     { "version": "v2.0", "change": "合并为一个 App，砍掉重复的录制 / 导出模块", "reason": "目标用户是同一批舞蹈人群，两个 App 维护成本高、数据分散" }
   ],
   "data": {

@@ -45,7 +45,7 @@
     return '<div class="kpi"><div class="v">' + esc(v) + '</div><div class="l">' + esc(l) + '</div></div>';
   }
 
-  function renderHome(site, idx, asc) {
+  function renderHome(site, idx, asc, xhs) {
     document.title = site.lab + ' · 作品集';
 
     var pos =
@@ -72,7 +72,7 @@
     matrix += '</tbody></table></div>';
 
     var t = asc.totals || {};
-    var board = '<div class="board">' +
+    var ascCard = '<div class="board-card">' +
       '<div class="board-title">App Store 数据</div>' +
       '<p class="board-note">统计窗口 ' + (asc.windowDays || 90) + ' 天 · 截至 ' + esc(asc.dataThrough || '—') + ' · ' + (asc.liveAppCount || 0) + ' 款在架</p>' +
       '<div class="kpi-row">' +
@@ -83,9 +83,25 @@
       '<div class="chart-wrap" id="asc-chart"></div>' +
     '</div>';
 
+    var xhsCard = '<div class="board-card board-xhs">' +
+      '<div class="board-title">' + esc(xhs.label) + '</div>' +
+      '<p class="board-note">' + esc(xhs.window) + '</p>' +
+      '<div class="kpi-row">' + xhs.metrics.map(function (m) {
+        return kpi(m.value, m.label);
+      }).join('') + '</div>' +
+      '<div class="chart-wrap" id="xhs-chart"></div>' +
+      '<div class="compare-bar"><span class="compare-var">' + esc(xhs.comparison.variable) + '：' + esc(xhs.comparison.before) + ' → ' + esc(xhs.comparison.after) + '</span><span class="compare-delta">' + esc(xhs.comparison.delta) + '</span></div>' +
+      '<p class="board-note note-small">' + esc(xhs.note) + '</p>' +
+    '</div>';
+
+    var board = '<div class="board-grid">' + ascCard + xhsCard + '</div>';
+
     document.getElementById('content').innerHTML = pos + buckets + matrix + board;
     if (asc.daily && asc.daily.dates && asc.daily.dates.length) {
       ChartLib.drawChart(document.getElementById('asc-chart'), asc.daily, { cumulative: true, colors: ['#1670b7', '#536273'] });
+    }
+    if (xhs.daily && xhs.daily.dates && xhs.daily.dates.length) {
+      ChartLib.drawChart(document.getElementById('xhs-chart'), xhs.daily, { cumulative: true, colors: ['#c0897a'], versionMark: xhs.versionMark });
     }
   }
 
@@ -160,10 +176,11 @@
     Promise.all([
       loadJSON('data/site.json'),
       loadJSON('data/projects.json'),
-      loadJSON('data/asc-metrics.json')
+      loadJSON('data/asc-metrics.json'),
+      loadJSON('data/xhs-metrics.json')
     ]).then(function (r) {
       renderNav(r[1].projects);
-      renderHome(r[0], r[1], r[2]);
+      renderHome(r[0], r[1], r[2], r[3]);
     }).catch(function (err) {
       document.getElementById('content').innerHTML = '<p style="padding:40px;">数据加载失败：' + esc(err.message) + '</p>';
     });

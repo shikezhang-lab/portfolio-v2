@@ -74,13 +74,10 @@ a:hover { text-decoration: underline; }
 .hl { color: var(--accent); font-weight: 700; }
 
 /* ===== 状态分桶 ===== */
-.buckets { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-.bucket {
-  border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 10px 14px; font-size: 13px;
-}
-.bucket .bucket-name { font-weight: 700; }
-.bucket .bucket-count { color: var(--muted); }
+.buckets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.bucket { background: var(--paper-2); border-radius: 999px; padding: 5px 14px; font-size: 13px; }
+.bucket .bucket-name { font-weight: 600; color: var(--ink); }
+.bucket .bucket-count { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ===== 项目矩阵表 ===== */
 .matrix-wrap { margin-bottom: 22px; }
@@ -93,16 +90,22 @@ a:hover { text-decoration: underline; }
 .matrix td.name a:hover { color: var(--accent); }
 .matrix td.problem { color: var(--ink); }
 .matrix td.change { color: var(--ink); }
-.matrix td.result { color: var(--accent); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.matrix td.result { color: var(--ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .matrix tr:hover td { background: var(--paper-2); }
 
-/* ===== 数据看板（弱化） ===== */
-.board { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-.board .board-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-.board .board-note { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
-.board .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 10px; }
-.board .kpi .v { font-size: 18px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.board .kpi .l { font-size: 12px; color: var(--muted); }
+/* ===== 数据看板（双列） ===== */
+.board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.board-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--paper); }
+.board-card.board-xhs { border-color: #e3cfc6; }
+.board-card .board-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.board-card .board-note { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.board-card .board-note.note-small { margin-top: 8px; margin-bottom: 0; }
+.board-card .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 10px; }
+.board-card .kpi .v { font-size: 18px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.board-card .kpi .l { font-size: 12px; color: var(--muted); }
+.chart-wrap { padding-right: 6px; }
+.compare-bar { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.compare-bar .compare-delta { color: var(--warning); font-weight: 700; white-space: nowrap; }
 
 /* ===== 图表 ===== */
 .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }

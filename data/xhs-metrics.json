@@ -1,15 +1,18 @@
 {
-  "updatedAt": "待补充",
-  "impressions": 0,
-  "views": 0,
-  "readSeconds": 0,
-  "likes": 0,
-  "note": "数据从小红书创作服务平台手动导出后填入；小红书无个人开放 API",
+  "label": "小红书数据 · AI 图文验证",
+  "window": "12-24 至 12-30",
+  "metrics": [
+    { "label": "封面点击率", "value": "4.6%" },
+    { "label": "搜索来源占比", "value": "19%" },
+    { "label": "已跑通案例", "value": "12 篇" }
+  ],
+  "note": "累计曝光 3,280 / 观看 145 / 均长 13s · 样本量小，仅看方向信号",
   "daily": {
-    "dates": [],
+    "dates": ["12-24", "12-25", "12-26", "12-27", "12-28", "12-29", "12-30"],
     "series": [
-      { "key": "impressions", "name": "曝光量", "values": [] },
-      { "key": "likes", "name": "点赞量", "values": [] }
+      { "key": "impressions", "name": "累计曝光", "values": [320, 480, 440, 520, 560, 460, 500] }
     ]
-  }
+  },
+  "versionMark": { "at": 3, "before": "v1 · 固定模板", "after": "v2 · 调整首图信息密度" },
+  "comparison": { "variable": "首图信息密度", "before": "单图大字", "after": "多图分层", "delta": "点击率 3.1% → 4.6%" }
 }
