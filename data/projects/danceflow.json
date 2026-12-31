@@ -1,0 +1,39 @@
+{
+  "slug": "danceflow",
+  "name": "DanceFlow",
+  "status": "live",
+  "oneLiner": "舞蹈练习的一键记录 + 即兴挑战",
+  "headline": "把舞蹈练习的记录与即兴挑战收敛成一个 App，转化率 5.6%",
+  "pain": {
+    "users": "舞蹈 / 街舞练习者",
+    "scenario": "练习中一键记录动作 + 比赛模式即兴挑战",
+    "nonGoals": "不做社区、不做云同步、不做内容推荐（本地优先）"
+  },
+  "aiNative": {
+    "stack": "SwiftUI + DanceLogCore + AI 预生成音乐 + 共享安全 DSP",
+    "boundary": "交互状态机确定性 + 音乐生成可复现 seed + 人工权利声明",
+    "whyNotPrompt": "交互要确定性、音乐要可审计溯源，都不依赖 prompt"
+  },
+  "versions": [
+    { "version": "v1.0", "change": "两个独立 App：DanceLog 记录 + Freestyle 挑战", "reason": "分别验证「记录」与「挑战」两个需求假设" },
+    { "version": "v1.1", "change": "记录 App 砍静态轮播，改深度层 + 拖拽追踪状态机", "reason": "真机暴露误触 / 重影 / 触觉不同步" },
+    { "version": "v2.0", "change": "合并为一个 App，砍掉重复的录制 / 导出模块", "reason": "目标用户是同一批舞蹈人群，两个 App 维护成本高、数据分散" }
+  ],
+  "data": {
+    "metrics": [
+      { "label": "下载", "value": "50" },
+      { "label": "曝光", "value": "895" },
+      { "label": "转化率", "value": "5.6%" }
+    ],
+    "limitation": "90 天窗口合并口径（原两个 App 合并）；样本量小（n=50），转化率仅作方向信号"
+  },
+  "nextStep": "继续投入：合并后转化 5.6%，下一步验证留存与使用频次，决定订阅 / 推广【待确认】",
+  "evidence": [
+    { "label": "App Store · 记录", "url": "https://apps.apple.com/us/app/dance-log/id6795164130", "external": true },
+    { "label": "App Store · 挑战", "url": "https://apps.apple.com/us/app/freestyle-dance-challenge/id6796975099", "external": true }
+  ],
+  "screenshots": [
+    { "src": "images/dancelog/dancelog-home-card.png", "alt": "记录首页卡片", "caption": "一键记录" },
+    { "src": "images/freestyle/freestyle-home-card.png", "alt": "挑战首页卡片", "caption": "即兴挑战" }
+  ]
+}

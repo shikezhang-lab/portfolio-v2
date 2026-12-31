@@ -1,7 +1,6 @@
 {
   "projects": [
-    { "slug": "dancelog", "name": "DanceLog", "status": "live", "problem": "1.0 三卡轮播真机暴露误触 / 重影 / 触觉不同步", "change": "砍掉静态轮播，改深度层 + 拖拽追踪的自洽交互状态机", "result": "42/50 下载 · 转化 2.97%" },
-    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "problem": "AI 本地生成音乐需可审核的版权归属证据", "change": "补五段可审计链（源 → 渲染 → 资产 → 完整性 → 声明）", "result": "8/50 下载 · 转化 0.84%" },
+    { "slug": "danceflow", "name": "DanceFlow", "status": "live", "problem": "记录与挑战分散在两个 App，维护成本高", "change": "合并为一个 App，砍掉重复的录制 / 导出模块", "result": "50 下载 · 转化 5.6%" },
     { "slug": "qa-assistant", "name": "QA 助手", "status": "demo", "problem": "通用 LLM 问答会生成无依据的项目事实", "change": "五分类路由 + 空召回拒答分支（无检索即无生成）", "result": "TAR 8/10 · 可答率 75%（160 条）" },
     { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "problem": "静态筛查推理不可读、不可审计", "change": "三段式工作台（检测 → 红蓝 → Judge）+ 失败聚类根因", "result": "55 用例 · 拦截 83-88% · 漏杀 0%" },
     { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "problem": "选题分析零散、难复用", "change": "固化 8 阶段流程 + 诚实护栏（无数据写「没有」）", "result": "12 案例 · 日更 2 篇" }
