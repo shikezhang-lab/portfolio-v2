@@ -1,28 +1,35 @@
 {
   "slug": "qa-assistant",
   "name": "QA 助手",
-  "status": "live",
-  "oneLiner": "只说有据可查的话的作品集问答助手",
-  "headline": "让问答助手「只说有据可查的话」，首轮评测 **TAR 8/10**",
-  "kpis": [
-    { "label": "首轮 TAR", "value": "8/10" },
-    { "label": "可答率", "value": "75%" },
-    { "label": "eval 测试集", "value": "160" },
-    { "label": "语料", "value": "79 条" }
+  "status": "demo",
+  "oneLiner": "只说有据可查的问答助手",
+  "hypothesis": "RAG + 无检索即无生成能杜绝编造",
+  "headline": "让问答助手只说有据可查的话，首轮 TAR 8/10、可答率 75%",
+  "pain": {
+    "users": "作品集访客（招聘方）",
+    "scenario": "提问项目背景 / 能力，得到准确回答",
+    "nonGoals": "不做通用聊天、不做客服、不接外部数据"
+  },
+  "aiNative": {
+    "stack": "Dify Cloud + RAG（Jina 向量）+ 五分类路由",
+    "boundary": "确定性：五分类路由卡无关问题、无检索即无生成；概率：检索结果的生成",
+    "whyNotPrompt": "纯 LLM 会编造 / 泄密，必须 RAG 约束 + 路由兜底"
+  },
+  "versions": [
+    { "version": "v1.0", "change": "上线五分类路由 + FAQ / 自述语料", "reason": "作品集访客提问无人答，通用 LLM 又不可信" },
+    { "version": "v1.1", "change": "控制变量修复（prompt 优化 / 父子切片 / 文档检索）", "reason": "首轮幻觉率 10% 未达标，逐项定位修复" }
   ],
-  "why": "访客提问无法被静态页回答，但通用 LLM 会编造事实、泄漏凭据——与「只展示有据可查」的定位冲突。",
-  "how": [
-    { "action": "五分类路由先卡无关问题，无检索即无生成", "result": "杜绝编造" },
-    { "action": "语料按 FAQ（42）+ 第一人称自述（37）组织", "result": "答案有据可查" },
-    { "action": "定义 eval 160 条 + 北极星 TAR，控制变量修复（prompt 优化 / 父子切片 / 文档检索）", "result": "指标持续提升" }
-  ],
-  "result": "上线后首轮真实评测 TAR 8/10、可答率 75%、幻觉率 10%；经一轮控制变量修复（prompt 优化 / 清洗文档 / 父子切片 / 兜底话术），指标持续提升。",
+  "data": {
+    "metrics": [
+      { "label": "首轮 TAR", "value": "8/10" },
+      { "label": "可答率", "value": "75%" },
+      { "label": "eval 测试集", "value": "160" }
+    ],
+    "limitation": "首轮评测曾判 No-Go（幻觉率 1/10）；修复后指标提升中，具体数字待补【待确认】"
+  },
+  "nextStep": "继续投入：作为作品集软入口有价值；下一步补全量 160 条准确率，达标后再宣称「可信」",
   "evidence": [
     { "label": "在线体验", "url": "https://udify.app/chat/fa2EsAUfkCbMVgJ5", "external": true }
-  ],
-  "appendix": [
-    { "title": "eval 契约", "text": "Q/G/J/T/R 五类，160 条冻结测试集，19 项分层指标，北极星 TAR。" },
-    { "title": "诚实边界", "text": "首轮评测曾判定 No-Go，报告与修复手册均留存，不因叙事改写。" }
   ],
   "screenshots": [
     { "src": "images/qa-assistant/assistant-window.png", "alt": "问答助手窗口", "caption": "问答助手窗口" },

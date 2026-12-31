@@ -3,31 +3,37 @@
   "name": "DanceLog",
   "status": "live",
   "oneLiner": "一键记录的本地优先舞蹈日志",
-  "headline": "把 1.0 的四处信任冲突收敛成一套自洽交互模型，转化率 **2.97%**",
-  "kpis": [
-    { "label": "下载", "value": "42" },
-    { "label": "曝光", "value": "539" },
-    { "label": "转化率", "value": "2.97%" },
-    { "label": "下载占比", "value": "82%" }
+  "hypothesis": "自洽交互模型消除信任冲突能提升使用意愿",
+  "headline": "把四处交互信任冲突收敛成一套自洽模型，转化率 2.97%",
+  "pain": {
+    "users": "街舞 / 舞蹈练习者，需要练习中快速记录动作",
+    "scenario": "练习中一键记录，之后快速浏览历史",
+    "nonGoals": "不做社区、不做云同步、不做内容推荐（本地优先）"
+  },
+  "aiNative": {
+    "stack": "SwiftUI + DanceLogCore，本地 JSON 存储",
+    "boundary": "纯确定性交互状态机，无模型概率输出",
+    "whyNotPrompt": "核心是交互可靠性，不需要 LLM；确定性状态机保证一键记录不误触"
+  },
+  "versions": [
+    { "version": "v1.0", "change": "静态三卡轮播", "reason": "真机 UAT 暴露四处信任冲突（阴影错位 / 拖拽误触 / 轮播重影 / 触觉不同步）" },
+    { "version": "v1.1", "change": "重构为自洽交互模型（深度层 / 拖拽追踪 / ±7 天缓冲 / spring 放大）", "reason": "根因是静态三卡被当连续控件，放弃表面修补改模型" }
   ],
-  "why": "1.0 真机使用暴露四处信任冲突：主控件阴影像错位矩形、长按拖拽松手误触、轮播出现空隙重影、触觉与状态不同步——根因是把静态三卡布局当成了连续交互控件。",
-  "how": [
-    { "action": "用真实深度层替换越界阴影", "result": "主控件不再像错位矩形" },
-    { "action": "显式追踪拖拽状态，拖拽时抑制按钮动作", "result": "快速浏览不误触" },
-    { "action": "围绕焦点渲染 ±7 天缓冲，spring 停稳后再放大", "result": "轮播不再出现空隙重影" },
-    { "action": "声音 / 触觉 / 动画与真实对齐状态对齐", "result": "触觉与状态同步" }
-  ],
-  "result": "上架 v1.1.0。90 天 42 次下载、539 曝光、2.97% 转化，占全部下载 82%——三款 App 中唯一验证出正向转化信号。",
+  "data": {
+    "metrics": [
+      { "label": "下载", "value": "42" },
+      { "label": "曝光", "value": "539" },
+      { "label": "转化率", "value": "2.97%" },
+      { "label": "下载占比", "value": "82%" }
+    ],
+    "limitation": "90 天窗口、37 天有曝光数据；样本量小（n=42），转化率仅作方向信号，不作统计结论"
+  },
+  "nextStep": "继续投入：转化 2.97% 是三款中唯一正向信号；下一步验证留存与使用频次，再决定订阅 / 推广【待确认】",
   "evidence": [
     { "label": "App Store", "url": "https://apps.apple.com/us/app/dance-log/id6795164130", "external": true }
   ],
-  "appendix": [
-    { "title": "版本对照", "text": "1.0 → 1.1：四处信任冲突逐条修复，配 before / after 截图。" },
-    { "title": "交互模型", "text": "状态 → 卡片处理 → 交互规则 → 用户价值，四列决策表固化。" },
-    { "title": "技术栈", "text": "SwiftUI + DanceLogCore + 版本化本地 JSON，无账号 / 无云 / 无埋点。" }
-  ],
   "screenshots": [
     { "src": "images/dancelog/dancelog-home-card.png", "alt": "DanceLog 首页卡片", "caption": "首页卡片" },
-    { "src": "images/dancelog/dancelog-log-lit.png", "alt": "DanceLog 记录点亮状态", "caption": "记录点亮状态" }
+    { "src": "images/dancelog/dancelog-log-lit.png", "alt": "记录点亮状态", "caption": "记录点亮状态" }
   ]
 }

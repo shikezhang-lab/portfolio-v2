@@ -2,30 +2,37 @@
   "slug": "safety-sandbox",
   "name": "内容安全评测工作台",
   "status": "demo",
-  "oneLiner": "三种范式的 LLM 内容安全评测工作台",
-  "headline": "把不可审计的静态筛查做成可复盘的评测工作台，**误杀率 0%**",
-  "kpis": [
-    { "label": "拦截率", "value": "83-88%" },
-    { "label": "评测用例", "value": "55" },
-    { "label": "误杀率", "value": "0%" },
-    { "label": "接入模型", "value": "7" }
+  "oneLiner": "三种范式的评测工作台",
+  "hypothesis": "推理可读化让安全评测可审计",
+  "headline": "把不可审计的静态筛查做成可复盘的评测工作台，误杀率 0%",
+  "pain": {
+    "users": "内容安全 / 风控团队",
+    "scenario": "批量评测模型拦截能力 + 分析失败根因",
+    "nonGoals": "不做线上实时拦截、不做合规认证、不接生产流量"
+  },
+  "aiNative": {
+    "stack": "Coze + 多模型（豆包 / GLM / MiniMax / Qwen）+ SSE 流式",
+    "boundary": "确定性：结构化解析 verdict/score、报告导出；概率：模型判定",
+    "whyNotPrompt": "需评测多模型 + 结构化打分 + 流式过程，单次 prompt 做不到可审计"
+  },
+  "versions": [
+    { "version": "v1.0", "change": "三范式工作台（检测 / 红蓝 / LLM-as-a-Judge）+ 批量评测", "reason": "静态筛查不可审计的痛点" }
   ],
-  "why": "内容安全评测停留在「静态输入筛查」：提交文本、返回放行/拦截，推理不可读、不可审计，护栏无法被改进复盘。",
-  "how": [
-    { "action": "定义 detect → attack → assess 成熟度模型", "result": "三段式信息架构，非功能堆叠" },
-    { "action": "三条 SSE 路由流式输出 + 节点图同步推进", "result": "推理过程可读" },
-    { "action": "失败自动聚类成根因 + 补丁", "result": "形成人机飞轮" }
-  ],
-  "result": "7 个真实模型 × 55 条用例批量评测：拦截率 83% / 85% / 85% / 88%，误杀率 0%。",
+  "data": {
+    "metrics": [
+      { "label": "拦截率", "value": "83-88%" },
+      { "label": "用例", "value": "55" },
+      { "label": "误杀率", "value": "0%" },
+      { "label": "模型", "value": "7" }
+    ],
+    "limitation": "合成用例，不外推真实线上效果；Demo 阶段无生产数据"
+  },
+  "nextStep": "改切口：Demo 验证了工作台形态，若有真实风控需求可产品化，否则作为 AI-native 能力展示",
   "evidence": [
     { "label": "在线演示", "url": "https://safetysandbox.coze.site", "external": true }
   ],
-  "appendix": [
-    { "title": "三种评测范式", "text": "风险检测 / 红蓝对抗 / LLM-as-a-Judge，一个工作台三种范式。" },
-    { "title": "数据口径", "text": "评测数据为合成用例，结果不外推真实线上效果。" }
-  ],
   "screenshots": [
-    { "src": "images/sandbox/sandbox-batch-01.png", "alt": "批量评测仪表盘", "caption": "批量评测 · 五节点流水线" },
+    { "src": "images/sandbox/sandbox-batch-01.png", "alt": "批量评测仪表盘", "caption": "批量评测" },
     { "src": "images/sandbox/sandbox-analysis-01.png", "alt": "失败根因分析", "caption": "失败聚类成根因" }
   ]
 }

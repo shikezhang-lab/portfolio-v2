@@ -8,6 +8,10 @@
     return n;
   }
 
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function monotonePath(pts) {
     var n = pts.length;
     if (!n) return '';
@@ -56,8 +60,8 @@
     opts = opts || {};
     if (!data || !Array.isArray(data.dates) || !data.dates.length || !Array.isArray(data.series)) return;
     var cumulative = opts.cumulative !== false;
-    var colors = opts.colors || ['#0A2E5C', '#5E8FBE', '#B4762F', '#D85A30', '#1D9E75'];
-    var height = opts.height || 220;
+    var colors = opts.colors || ['#1670b7', '#536273', '#176b4d', '#8a5420', '#1670b7'];
+    var height = opts.height || 200;
 
     var series = data.series
       .filter(function (s) { return s && Array.isArray(s.values) && s.values.length; })
@@ -83,8 +87,8 @@
 
     niceTicks(maxVal).forEach(function (t) {
       var y = yAt(t);
-      svg.appendChild(node('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#E5E7EB', 'stroke-width': 0.5 }));
-      var txt = node('text', { x: padL - 6, y: y + 3, 'text-anchor': 'end', 'font-size': 10, fill: '#9CA3AF' });
+      svg.appendChild(node('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: '#c8d1da', 'stroke-width': 0.5 }));
+      var txt = node('text', { x: padL - 6, y: y + 3, 'text-anchor': 'end', 'font-size': 10, fill: '#536273' });
       txt.textContent = t;
       svg.appendChild(txt);
     });
@@ -93,7 +97,7 @@
     for (var li = 0; li < labelCount; li++) {
       var idx = labelCount === 1 ? 0 : Math.round((li / (labelCount - 1)) * (N - 1));
       var x = xAt(idx);
-      var lt = node('text', { x: x, y: height - 6, 'text-anchor': 'middle', 'font-size': 10, fill: '#9CA3AF' });
+      var lt = node('text', { x: x, y: height - 6, 'text-anchor': 'middle', 'font-size': 10, fill: '#536273' });
       lt.textContent = data.dates[idx] ? data.dates[idx].slice(5) : '';
       svg.appendChild(lt);
     }
@@ -109,8 +113,39 @@
       svg.appendChild(node('path', { d: g.d, fill: 'none', stroke: g.s.color, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     });
 
+    var hoverLine = node('line', { y1: padT, y2: padT + plotH, stroke: '#c8d1da', 'stroke-width': 1, 'stroke-dasharray': '3,3', visibility: 'hidden' });
+    svg.appendChild(hoverLine);
+
+    container.style.position = 'relative';
     container.innerHTML = '';
     container.appendChild(svg);
+
+    var tip = document.createElement('div');
+    tip.style.cssText = 'position:absolute;top:0;display:none;background:#071e3d;color:#fff;font-size:11px;line-height:1.5;padding:6px 9px;border-radius:4px;pointer-events:none;white-space:nowrap;z-index:5;';
+    container.appendChild(tip);
+
+    svg.addEventListener('mousemove', function (e) {
+      var rect = svg.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var k = Math.round((x - padL) / plotW * (N - 1));
+      if (k < 0) k = 0; if (k > N - 1) k = N - 1;
+      var xPos = xAt(k);
+      hoverLine.setAttribute('x1', xPos); hoverLine.setAttribute('x2', xPos);
+      hoverLine.setAttribute('visibility', 'visible');
+      var rows = series.map(function (s) {
+        return '<span style="color:' + s.color + '">●</span> ' + esc(s.name) + ' · <b>' + s.values[k] + '</b>';
+      });
+      tip.innerHTML = '<b>' + esc(data.dates[k]) + '</b><br>' + rows.join('<br>');
+      tip.style.display = 'block';
+      var tipW = tip.offsetWidth || 120;
+      var left = x + 12;
+      if (left + tipW > W) left = x - tipW - 12;
+      tip.style.left = left + 'px';
+    });
+    svg.addEventListener('mouseleave', function () {
+      hoverLine.setAttribute('visibility', 'hidden');
+      tip.style.display = 'none';
+    });
 
     var legend = document.createElement('div');
     legend.className = 'chart-legend';
@@ -121,7 +156,10 @@
       dot.style.background = s.color;
       item.appendChild(dot);
       var label = document.createElement('span');
-      label.textContent = s.name + ' · ' + s.values[s.values.length - 1];
+      label.appendChild(document.createTextNode(s.name + ' · '));
+      var val = document.createElement('b');
+      val.textContent = s.values[s.values.length - 1];
+      label.appendChild(val);
       item.appendChild(label);
       legend.appendChild(item);
     });

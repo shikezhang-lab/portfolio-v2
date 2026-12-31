@@ -2,25 +2,32 @@
   "slug": "xhs-workflow",
   "name": "小红书图文工作流",
   "status": "wip",
-  "oneLiner": "AI 产品雷达「ShipLog」选题分析工作流",
-  "headline": "把选题分析沉淀成 8 阶段可复用工作流，已产出 **12 个完整案例**",
-  "kpis": [
-    { "label": "完整案例", "value": "12" },
-    { "label": "工作流阶段", "value": "8" },
-    { "label": "诚实护栏", "value": "内置" },
-    { "label": "日更", "value": "2 篇" }
+  "oneLiner": "AI 产品选题分析工作流",
+  "hypothesis": "8 阶段流程能稳定产出内容",
+  "headline": "把选题分析沉淀成 8 阶段可复用工作流，已产出 12 个案例",
+  "pain": {
+    "users": "AI 产品从业者 / 内容账号运营（自身）",
+    "scenario": "分析已上线的消费级 AI 产品，产出小红书图文",
+    "nonGoals": "不做概念科普、不做融资新闻、不做种草"
+  },
+  "aiNative": {
+    "stack": "Agent 信息搜集 + 人工筛选看板 + Canva MCP + 记录落盘",
+    "boundary": "确定性：Phase 0-8 流程、诚实护栏、评分尺子；概率：Agent 初筛",
+    "whyNotPrompt": "需多源检索 + 数据看板 + 事实核对，单 prompt 无法保证诚实边界"
+  },
+  "versions": [
+    { "version": "v1.0", "change": "逐轮追加、拆多份文件", "reason": "早期一次一个产品，产出零散" },
+    { "version": "v2.0", "change": "单文件 + 价值点驱动 + 去模板化", "reason": "历史案例拆 4 份难维护，改为一次到位" }
   ],
-  "why": "记录「已上线的消费级 AI & Agent 动向」需要可复用、可审计、诚实边界明确的工作流，而非一次性内容生产。",
-  "how": [
-    { "action": "Phase 0-8 全流程（一手源 → 检索 → 数据看板 → PM 结论 → 评分 → 交付）", "result": "每题材一次到位" },
-    { "action": "诚实性护栏：注意力 ≠ 留存、无数据写「没有」", "result": "结论可信" },
-    { "action": "Agent 搜集 + 人工筛选看板 + Canva + 记录落盘", "result": "稳定日更 2 篇" }
-  ],
-  "result": "沉淀 12 个完整案例分析，规则固化进 AGENTS.md（强制执行规范），支持增量订正与事实核对。",
+  "data": {
+    "metrics": [
+      { "label": "完整案例", "value": "12" },
+      { "label": "工作流阶段", "value": "8" },
+      { "label": "日更", "value": "2 篇" }
+    ],
+    "limitation": "内容产出量可统计；账号粉丝 / 曝光 / 互动数据尚未打通【待确认】"
+  },
+  "nextStep": "继续投入：稳定日更验证流程；下一步打通账号数据埋点，量化分发效果",
   "evidence": [],
-  "appendix": [
-    { "title": "8 阶段流程", "text": "准备 / 一手源 / 外部检索 / 数据看板 / PM 结论 / 封面评分 / 专题查证 / 单文件交付。" },
-    { "title": "评分体系", "text": "固定 5 档星级尺子，跨帖复用不临场改；10 指数全评，封面挑 3 个。" }
-  ],
   "screenshots": []
 }

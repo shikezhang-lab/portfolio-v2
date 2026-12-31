@@ -1,10 +1,9 @@
 {
   "projects": [
-    { "slug": "dancelog", "name": "DanceLog", "status": "live", "oneLiner": "一键记录的本地优先舞蹈日志", "result": "转化 2.97%" },
-    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "oneLiner": "可审计的 AI 本地音乐资产链", "result": "转化 0.84%" },
-    { "slug": "sitepilot", "name": "SitePilot", "status": "live", "oneLiner": "餐厅选址的可解释评估工具", "result": "143 项测试" },
-    { "slug": "qa-assistant", "name": "QA 助手", "status": "live", "oneLiner": "只说有据可查的话的问答助手", "result": "TAR 8/10" },
-    { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "oneLiner": "三种范式的 LLM 内容安全评测", "result": "误杀 0%" },
-    { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "oneLiner": "AI 产品雷达「ShipLog」选题分析工作流", "result": "12 案例" }
+    { "slug": "dancelog", "name": "DanceLog", "status": "live", "oneLiner": "一键记录的本地舞蹈日志", "hypothesis": "自洽交互模型消除信任冲突能提升使用意愿", "version": "v1.0 → v1.1", "result": "转化 2.97% · 占下载 82%" },
+    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "oneLiner": "可审计的 AI 音乐资产链", "hypothesis": "可审计音乐链能绕开版权审核上架", "version": "v1.0 → v1.1", "result": "转化 0.84%" },
+    { "slug": "qa-assistant", "name": "QA 助手", "status": "demo", "oneLiner": "只说有据可查的问答助手", "hypothesis": "RAG + 无检索即无生成能杜绝编造", "version": "v1.1 修复", "result": "TAR 8/10" },
+    { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "oneLiner": "三种范式的评测工作台", "hypothesis": "推理可读化让安全评测可审计", "version": "v1.0", "result": "误杀 0%" },
+    { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "oneLiner": "AI 产品选题分析工作流", "hypothesis": "8 阶段流程能稳定产出内容", "version": "v2.0", "result": "12 案例" }
   ]
 }
