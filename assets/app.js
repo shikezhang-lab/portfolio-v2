@@ -28,7 +28,8 @@
   }
 
   function renderNav(projects, activeSlug) {
-    var html = '<div class="nav-current">项目档案</div>';
+    var onHome = !activeSlug;
+    var html = '<a class="nav-current' + (onHome ? ' active' : '') + '" href="index.html">' + (onHome ? '项目档案' : '← 返回首页') + '</a>';
     STATUS_ORDER.forEach(function (s) {
       var items = projects.filter(function (p) { return p.status === s.key; });
       if (!items.length) return;
@@ -96,7 +97,7 @@
 
     var board = '<div class="board-grid">' + ascCard + xhsCard + '</div>';
 
-    document.getElementById('content').innerHTML = pos + buckets + matrix + board;
+    document.getElementById('content').innerHTML = '<div class="content-inner">' + pos + buckets + matrix + board + '</div>';
     if (asc.daily && asc.daily.dates && asc.daily.dates.length) {
       ChartLib.drawChart(document.getElementById('asc-chart'), asc.daily, { cumulative: true, colors: ['#1670b7', '#536273'] });
     }
@@ -153,12 +154,14 @@
       }).join('') + '</div>' : '';
 
     document.getElementById('project').innerHTML =
+      '<div class="content-inner">' +
       '<div class="project-hero">' +
         '<div class="crumbs">← <a href="index.html">返回首页</a></div>' +
         '<div class="name-row"><span class="name">' + esc(p.name) + '</span>' + badge + '</div>' +
         '<div class="headline">' + rich(p.headline) + '</div>' +
       '</div>' +
-      pain + ai + ver + dat + next + evidence + shots;
+      pain + ai + ver + dat + next + evidence + shots +
+      '</div>';
   }
 
   if (page === 'project') {

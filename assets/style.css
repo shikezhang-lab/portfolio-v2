@@ -55,10 +55,14 @@ a:hover { text-decoration: underline; }
   position: sticky; top: var(--topbar-h); height: calc(100vh - var(--topbar-h)); overflow-y: auto;
 }
 .sidebar .nav-current {
+  display: block;
   font-size: 13px; font-weight: 700; color: var(--ink);
   background: var(--paper); border: 1px solid var(--line);
   padding: 7px 12px; border-radius: var(--radius); margin-bottom: 12px;
+  text-decoration: none;
 }
+.sidebar .nav-current:hover { border-color: var(--accent); color: var(--accent); }
+.sidebar .nav-current.active { border-color: var(--accent); color: var(--accent); background: rgba(22,112,183,.06); }
 .sidebar .nav-group-label {
   font-size: 11px; font-weight: 800; color: var(--muted);
   letter-spacing: .04em;
@@ -71,6 +75,7 @@ a:hover { text-decoration: underline; }
 .sidebar .nav-item:hover { background: rgba(22,112,183,.08); text-decoration: none; }
 
 .main { flex: 1; min-width: 0; padding: 20px 26px 40px; }
+.content-inner { max-width: 1000px; }
 
 /* ===== 定位 + 边界 ===== */
 .positioning { margin-bottom: 26px; }
@@ -179,4 +184,6 @@ a:hover { text-decoration: underline; }
   .sidebar { width: 100%; flex: none; border-right: none; border-bottom: 1px solid var(--line); position: static; height: auto; }
   .field { grid-template-columns: 1fr; gap: 2px; }
   .matrix td.change, .matrix td.result { white-space: normal; }
+  .site-footer { position: static; }
+  .board-grid { grid-template-columns: 1fr; }
 }
