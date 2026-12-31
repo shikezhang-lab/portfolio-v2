@@ -115,33 +115,26 @@
 
     var badge = '<span class="badge ' + esc(p.status) + '">' + esc(STATUS_LABEL[p.status] || p.status) + '</span>';
 
-    var pain = '<div class="block" id="block-1">' + blockTitle(1, '痛点与边界') +
-      '<div class="field-list">' +
-        '<div class="field"><span class="field-label">目标用户</span><span class="field-text">' + esc(p.pain.users) + '</span></div>' +
-        '<div class="field"><span class="field-label">核心场景</span><span class="field-text">' + esc(p.pain.scenario) + '</span></div>' +
-        '<div class="field"><span class="field-label">明确不做</span><span class="field-text">' + esc(p.pain.nonGoals) + '</span></div>' +
-      '</div></div>';
+    var painBody = '<div class="field-list">' +
+      '<div class="field"><span class="field-label">目标用户</span><span class="field-text">' + esc(p.pain.users) + '</span></div>' +
+      '<div class="field"><span class="field-label">核心场景</span><span class="field-text">' + esc(p.pain.scenario) + '</span></div>' +
+      '<div class="field"><span class="field-label">明确不做</span><span class="field-text">' + esc(p.pain.nonGoals) + '</span></div>' +
+    '</div>';
 
-    var ai = '<div class="block" id="block-2">' + blockTitle(2, 'AI 原生架构与确定性兜底') +
-      '<div class="field-list">' +
-        '<div class="field"><span class="field-label">技术栈</span><span class="field-text">' + esc(p.aiNative.stack) + '</span></div>' +
-        '<div class="field"><span class="field-label">确定性 vs 概率</span><span class="field-text">' + esc(p.aiNative.boundary) + '</span></div>' +
-        '<div class="field"><span class="field-label">为什么不用纯提示词</span><span class="field-text">' + esc(p.aiNative.whyNotPrompt) + '</span></div>' +
-      '</div></div>';
+    var aiBody = '<div class="field-list">' +
+      '<div class="field"><span class="field-label">技术栈</span><span class="field-text">' + esc(p.aiNative.stack) + '</span></div>' +
+      '<div class="field"><span class="field-label">确定性 vs 概率</span><span class="field-text">' + esc(p.aiNative.boundary) + '</span></div>' +
+      '<div class="field"><span class="field-label">为什么不用纯提示词</span><span class="field-text">' + esc(p.aiNative.whyNotPrompt) + '</span></div>' +
+    '</div>';
 
-    var ver = '<div class="block" id="block-3">' + blockTitle(3, '版本迭代与取舍轨迹') +
-      '<div class="version-list">' + p.versions.map(function (v) {
-        return '<div class="version-item"><div class="v-tag">' + esc(v.version) + '</div><div class="v-change">' + esc(v.change) + '</div><div class="v-reason">' + esc(v.reason) + '</div></div>';
-      }).join('') + '</div></div>';
+    var verBody = '<div class="version-list">' + p.versions.map(function (v) {
+      return '<div class="version-item"><div class="v-tag">' + esc(v.version) + '</div><div class="v-change">' + esc(v.change) + '</div><div class="v-reason">' + esc(v.reason) + '</div></div>';
+    }).join('') + '</div>';
 
-    var dat = '<div class="block" id="block-4">' + blockTitle(4, '真实数据与失败归因') +
-      '<div class="metric-row">' + p.data.metrics.map(function (m) {
-        return '<div class="m"><div class="v">' + esc(m.value) + '</div><div class="l">' + esc(m.label) + '</div></div>';
-      }).join('') + '</div>' +
-      '<div class="limitation">' + esc(p.data.limitation) + '</div></div>';
-
-    var next = '<div class="block" id="block-5">' + blockTitle(5, '下一步决策') +
-      '<div class="nextstep">' + esc(p.nextStep) + '</div></div>';
+    var datBody = '<div class="metric-row">' + p.data.metrics.map(function (m) {
+      return '<div class="m"><div class="v">' + esc(m.value) + '</div><div class="l">' + esc(m.label) + '</div></div>';
+    }).join('') + '</div>' +
+      '<div class="limitation">' + esc(p.data.limitation) + '</div>';
 
     var evidence = (p.evidence && p.evidence.length) ?
       '<div class="evidence">' + p.evidence.map(function (e) {
@@ -153,6 +146,25 @@
         return '<figure><img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy"><figcaption>' + esc(s.caption) + '</figcaption></figure>';
       }).join('') + '</div>' : '';
 
+    var card1 = '<div class="bento-card">' +
+      '<div class="block" id="block-1">' + blockTitle(1, '痛点与边界') + painBody + '</div>' +
+      '<div class="block" id="block-2">' + blockTitle(2, 'AI 架构与兜底') + aiBody + '</div>' +
+    '</div>';
+
+    var card2 = '<div class="bento-card">' +
+      '<div class="block" id="block-3">' + blockTitle(3, '版本迭代与取舍') + verBody + '</div>' +
+    '</div>';
+
+    var card3 = '<div class="bento-card">' +
+      '<div class="block" id="block-4">' + blockTitle(4, '真实数据与归因') + datBody + '</div>' +
+      '<div class="block" id="block-5">' + blockTitle(5, '下一步决策') + '<div class="nextstep">' + esc(p.nextStep) + '</div></div>' +
+    '</div>';
+
+    var card4 = '<div class="bento-card">' +
+      '<div class="block-title"><span class="num">▸</span>截图与入口</div>' +
+      shots + evidence +
+    '</div>';
+
     var blockNav = '<div class="block-nav">' +
       '<a class="bn-item" data-target="block-1">① 痛点</a>' +
       '<a class="bn-item" data-target="block-2">② AI 架构</a>' +
@@ -163,13 +175,15 @@
 
     document.getElementById('project').innerHTML =
       '<div class="content-inner">' +
-      '<div class="project-hero">' +
-        '<div class="crumbs">← <a href="index.html">返回首页</a></div>' +
+      '<div class="project-head">' +
         '<div class="name-row"><span class="name">' + esc(p.name) + '</span>' + badge + '</div>' +
         '<div class="headline">' + rich(p.headline) + '</div>' +
+        blockNav +
       '</div>' +
-      blockNav +
-      pain + ai + ver + dat + next + evidence + shots +
+      '<div class="bento">' +
+        '<div class="bento-row">' + card1 + card2 + '</div>' +
+        '<div class="bento-row">' + card3 + card4 + '</div>' +
+      '</div>' +
       '</div>';
 
     document.querySelectorAll('.block-nav .bn-item').forEach(function (item) {
