@@ -166,6 +166,20 @@ a:hover { text-decoration: underline; }
 
 .nextstep { border: 1px solid var(--line); border-left: 3px solid var(--success); background: var(--paper-2); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; }
 
+/* 块锚点导航 */
+.block-nav {
+  position: sticky; top: var(--topbar-h); z-index: 80;
+  display: flex; gap: 6px; flex-wrap: wrap;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  padding: 10px 0 12px; margin-bottom: 16px;
+}
+.block-nav .bn-item {
+  font-size: 13px; color: var(--muted); padding: 5px 13px;
+  border-radius: 999px; border: 1px solid var(--line);
+  text-decoration: none; cursor: pointer;
+}
+.block-nav .bn-item:hover { color: var(--accent); border-color: var(--accent); }
+
 .evidence { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .evidence a { font-size: 13px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; }
 .evidence a:hover { text-decoration: none; background: var(--accent); color: #fff; }
