@@ -28,7 +28,7 @@
   }
 
   function renderNav(projects, activeSlug) {
-    var html = '<div class="nav-current">数据总览</div>';
+    var html = '<div class="nav-current">项目档案</div>';
     STATUS_ORDER.forEach(function (s) {
       var items = projects.filter(function (p) { return p.status === s.key; });
       if (!items.length) return;
@@ -46,14 +46,12 @@
   }
 
   function renderHome(site, idx, asc) {
-    document.title = site.name + ' · 作品集';
+    document.title = site.lab + ' · 作品集';
 
     var pos =
       '<div class="positioning">' +
-        '<div class="name">' + esc(site.name) + '</div>' +
-        '<div class="title">' + esc(site.title) + '</div>' +
-        '<div class="tagline">' + rich(site.tagline) + '</div>' +
-        '<div class="boundary">' + esc(site.boundary) + '</div>' +
+        '<div class="headline">' + esc(site.headline) + '</div>' +
+        '<div class="claim">' + esc(site.claim) + '</div>' +
       '</div>';
 
     var buckets = '<div class="buckets">' + STATUS_ORDER.map(function (s) {
@@ -61,13 +59,13 @@
       return '<div class="bucket"><span class="bucket-name">' + s.label + '</span> <span class="bucket-count">' + n + '</span></div>';
     }).join('') + '</div>';
 
-    var matrix = '<div class="matrix-wrap"><div class="section-title">项目矩阵</div>' +
-      '<table class="matrix"><thead><tr><th>项目</th><th>验证假设</th><th>动作 / 版本</th><th>关键结果</th></tr></thead><tbody>';
+    var matrix = '<div class="matrix-wrap"><div class="section-title">项目档案</div>' +
+      '<table class="matrix"><thead><tr><th>项目</th><th>痛点与方案</th><th>关键改动</th><th>真实结果</th></tr></thead><tbody>';
     idx.projects.forEach(function (p) {
       matrix += '<tr>' +
         '<td class="name"><a href="project.html?slug=' + encodeURIComponent(p.slug) + '">' + esc(p.name) + '</a></td>' +
-        '<td class="hypothesis">' + esc(p.hypothesis) + '</td>' +
-        '<td class="version">' + esc(p.version) + '</td>' +
+        '<td class="problem">' + esc(p.problem) + '</td>' +
+        '<td class="change">' + esc(p.change) + '</td>' +
         '<td class="result">' + esc(p.result) + '</td>' +
         '</tr>';
     });
@@ -76,12 +74,11 @@
     var t = asc.totals || {};
     var board = '<div class="board">' +
       '<div class="board-title">App Store 数据</div>' +
-      '<p class="board-note">个人冷启动验证集 · 小样本仅作方向信号 · 近 ' + (asc.windowDays || 90) + ' 天</p>' +
+      '<p class="board-note">统计窗口 ' + (asc.windowDays || 90) + ' 天 · 截至 ' + esc(asc.dataThrough || '—') + ' · ' + (asc.liveAppCount || 0) + ' 款在架</p>' +
       '<div class="kpi-row">' +
         kpi(asc.liveAppCount, '在架 App') +
         kpi(t.downloadsWindow, '累计下载') +
         kpi(t.impressionsWindow, '累计曝光') +
-        kpi('—', '转化率（见项目页）') +
       '</div>' +
       '<div class="chart-wrap" id="asc-chart"></div>' +
     '</div>';
@@ -97,30 +94,30 @@
   }
 
   function renderProject(p) {
-    document.title = p.name;
+    document.title = p.name + ' · Shike Lab';
 
     var badge = '<span class="badge ' + esc(p.status) + '">' + esc(STATUS_LABEL[p.status] || p.status) + '</span>';
 
     var pain = '<div class="block">' + blockTitle(1, '痛点与边界') +
-      '<div class="pain-fields">' +
-        '<div class="pf"><div class="pf-label">目标用户</div><div class="pf-text">' + esc(p.pain.users) + '</div></div>' +
-        '<div class="pf"><div class="pf-label">核心场景</div><div class="pf-text">' + esc(p.pain.scenario) + '</div></div>' +
-        '<div class="pf"><div class="pf-label">明确不做</div><div class="pf-text">' + esc(p.pain.nonGoals) + '</div></div>' +
+      '<div class="field-list">' +
+        '<div class="field"><span class="field-label">目标用户</span><span class="field-text">' + esc(p.pain.users) + '</span></div>' +
+        '<div class="field"><span class="field-label">核心场景</span><span class="field-text">' + esc(p.pain.scenario) + '</span></div>' +
+        '<div class="field"><span class="field-label">明确不做</span><span class="field-text">' + esc(p.pain.nonGoals) + '</span></div>' +
       '</div></div>';
 
-    var ai = '<div class="block">' + blockTitle(2, 'AI-native 架构') +
-      '<div class="ainative-fields">' +
-        '<div class="af"><span class="af-label">技术栈</span>' + esc(p.aiNative.stack) + '</div>' +
-        '<div class="af"><span class="af-label">确定性 vs 概率</span>' + esc(p.aiNative.boundary) + '</div>' +
-        '<div class="af"><span class="af-label">为什么不用纯 Prompt</span>' + esc(p.aiNative.whyNotPrompt) + '</div>' +
+    var ai = '<div class="block">' + blockTitle(2, 'AI-native 架构与确定性兜底') +
+      '<div class="field-list">' +
+        '<div class="field"><span class="field-label">技术栈</span><span class="field-text">' + esc(p.aiNative.stack) + '</span></div>' +
+        '<div class="field"><span class="field-label">确定性 vs 概率</span><span class="field-text">' + esc(p.aiNative.boundary) + '</span></div>' +
+        '<div class="field"><span class="field-label">为什么不用纯 Prompt</span><span class="field-text">' + esc(p.aiNative.whyNotPrompt) + '</span></div>' +
       '</div></div>';
 
-    var ver = '<div class="block">' + blockTitle(3, '版本迭代轨迹') +
+    var ver = '<div class="block">' + blockTitle(3, '版本迭代与取舍轨迹') +
       '<div class="version-list">' + p.versions.map(function (v) {
         return '<div class="version-item"><div class="v-tag">' + esc(v.version) + '</div><div class="v-change">' + esc(v.change) + '</div><div class="v-reason">' + esc(v.reason) + '</div></div>';
       }).join('') + '</div></div>';
 
-    var dat = '<div class="block">' + blockTitle(4, '真实数据与归因') +
+    var dat = '<div class="block">' + blockTitle(4, '真实数据与失败归因') +
       '<div class="metric-row">' + p.data.metrics.map(function (m) {
         return '<div class="m"><div class="v">' + esc(m.value) + '</div><div class="l">' + esc(m.label) + '</div></div>';
       }).join('') + '</div>' +

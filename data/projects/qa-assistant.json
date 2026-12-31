@@ -3,7 +3,6 @@
   "name": "QA 助手",
   "status": "demo",
   "oneLiner": "只说有据可查的问答助手",
-  "hypothesis": "RAG + 无检索即无生成能杜绝编造",
   "headline": "让问答助手只说有据可查的话，首轮 TAR 8/10、可答率 75%",
   "pain": {
     "users": "作品集访客（招聘方）",
@@ -12,11 +11,11 @@
   },
   "aiNative": {
     "stack": "Dify Cloud + RAG（Jina 向量）+ 五分类路由",
-    "boundary": "确定性：五分类路由卡无关问题、无检索即无生成；概率：检索结果的生成",
-    "whyNotPrompt": "纯 LLM 会编造 / 泄密，必须 RAG 约束 + 路由兜底"
+    "boundary": "确定性：五分类路由 + 空召回拒答；概率：检索结果的生成",
+    "whyNotPrompt": "无约束 LLM 会生成无依据内容，需 RAG 约束 + 拒答兜底"
   },
   "versions": [
-    { "version": "v1.0", "change": "上线五分类路由 + FAQ / 自述语料", "reason": "作品集访客提问无人答，通用 LLM 又不可信" },
+    { "version": "v1.0", "change": "五分类路由 + 空召回拒答分支（无检索即无生成）", "reason": "访客提问无人答，通用 LLM 又不可信" },
     { "version": "v1.1", "change": "控制变量修复（prompt 优化 / 父子切片 / 文档检索）", "reason": "首轮幻觉率 10% 未达标，逐项定位修复" }
   ],
   "data": {

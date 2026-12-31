@@ -68,16 +68,9 @@ a:hover { text-decoration: underline; }
 .main { flex: 1; min-width: 0; padding: 20px 26px 40px; }
 
 /* ===== 定位 + 边界 ===== */
-.positioning { margin-bottom: 22px; }
-.positioning .name { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-.positioning .title { font-size: 14px; color: var(--muted); margin-top: 2px; }
-.positioning .tagline { font-size: 16px; font-weight: 650; margin: 10px 0 6px; }
-.positioning .boundary {
-  font-size: 13px; color: var(--muted);
-  background: var(--paper-2); border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  padding: 8px 12px; border-radius: var(--radius);
-}
+.positioning { margin-bottom: 26px; }
+.positioning .headline { font-size: 27px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+.positioning .claim { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .hl { color: var(--accent); font-weight: 700; }
 
 /* ===== 状态分桶 ===== */
@@ -98,8 +91,8 @@ a:hover { text-decoration: underline; }
 .matrix td.name { font-weight: 700; white-space: nowrap; }
 .matrix td.name a { color: var(--ink); }
 .matrix td.name a:hover { color: var(--accent); }
-.matrix td.hypothesis { color: var(--ink); }
-.matrix td.version { color: var(--muted); white-space: nowrap; }
+.matrix td.problem { color: var(--ink); }
+.matrix td.change { color: var(--ink); }
 .matrix td.result { color: var(--accent); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .matrix tr:hover td { background: var(--paper-2); }
 
@@ -138,14 +131,10 @@ a:hover { text-decoration: underline; }
 }
 .block-body { font-size: 14px; color: var(--ink); line-height: 1.65; }
 
-.pain-fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 8px; }
-.pain-fields .pf { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
-.pain-fields .pf .pf-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
-.pain-fields .pf .pf-text { font-size: 13px; }
-
-.ainative-fields { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.ainative-fields .af { border-left: 3px solid var(--accent); background: var(--paper-2); padding: 8px 12px; border-radius: var(--radius); font-size: 13.5px; }
-.ainative-fields .af .af-label { font-weight: 700; color: var(--accent); margin-right: 6px; }
+.field-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.field { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: baseline; }
+.field-label { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+.field-text { font-size: 14px; color: var(--ink); line-height: 1.65; }
 
 .version-list { border-left: 2px solid var(--line); margin-left: 6px; padding-left: 16px; }
 .version-item { margin-bottom: 14px; position: relative; }
@@ -180,6 +169,6 @@ a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .shell { flex-direction: column; }
   .sidebar { width: 100%; flex: none; border-right: none; border-bottom: 1px solid var(--line); }
-  .pain-fields { grid-template-columns: 1fr; }
-  .matrix td.version, .matrix td.result { white-space: normal; }
+  .field { grid-template-columns: 1fr; gap: 2px; }
+  .matrix td.change, .matrix td.result { white-space: normal; }
 }

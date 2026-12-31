@@ -3,7 +3,6 @@
   "name": "Freestyle Challenge",
   "status": "live",
   "oneLiner": "可审计的 AI 本地音乐资产链",
-  "hypothesis": "可审计音乐链能绕开版权审核上架",
   "headline": "把「代码写好」升级成「可被审核」的 AI 音乐资产链",
   "pain": {
     "users": "街舞比赛模式训练者",
@@ -17,11 +16,11 @@
   },
   "versions": [
     { "version": "v1.0", "change": "挑战系统 + 录制导出", "reason": "MVP 验证即兴挑战需求" },
-    { "version": "v1.1", "change": "加五段可审计链（源→渲染→资产→完整性→声明）", "reason": "平台审核要版权归属证据，补溯源 + 人工声明" }
+    { "version": "v1.1", "change": "补五段可审计链（源 → 渲染 → 资产 → 完整性 → 声明）", "reason": "平台审核要版权归属证据，补溯源 + 人工声明" }
   ],
   "data": {
     "metrics": [
-      { "label": "下载", "value": "8" },
+      { "label": "下载", "value": "8/50" },
       { "label": "曝光", "value": "356" },
       { "label": "转化率", "value": "0.84%" }
     ],

@@ -1,9 +1,9 @@
 {
   "projects": [
-    { "slug": "dancelog", "name": "DanceLog", "status": "live", "oneLiner": "一键记录的本地舞蹈日志", "hypothesis": "自洽交互模型消除信任冲突能提升使用意愿", "version": "v1.0 → v1.1", "result": "转化 2.97% · 占下载 82%" },
-    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "oneLiner": "可审计的 AI 音乐资产链", "hypothesis": "可审计音乐链能绕开版权审核上架", "version": "v1.0 → v1.1", "result": "转化 0.84%" },
-    { "slug": "qa-assistant", "name": "QA 助手", "status": "demo", "oneLiner": "只说有据可查的问答助手", "hypothesis": "RAG + 无检索即无生成能杜绝编造", "version": "v1.1 修复", "result": "TAR 8/10" },
-    { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "oneLiner": "三种范式的评测工作台", "hypothesis": "推理可读化让安全评测可审计", "version": "v1.0", "result": "误杀 0%" },
-    { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "oneLiner": "AI 产品选题分析工作流", "hypothesis": "8 阶段流程能稳定产出内容", "version": "v2.0", "result": "12 案例" }
+    { "slug": "dancelog", "name": "DanceLog", "status": "live", "problem": "1.0 三卡轮播真机暴露误触 / 重影 / 触觉不同步", "change": "砍掉静态轮播，改深度层 + 拖拽追踪的自洽交互状态机", "result": "42/50 下载 · 转化 2.97%" },
+    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "problem": "AI 本地生成音乐需可审核的版权归属证据", "change": "补五段可审计链（源 → 渲染 → 资产 → 完整性 → 声明）", "result": "8/50 下载 · 转化 0.84%" },
+    { "slug": "qa-assistant", "name": "QA 助手", "status": "demo", "problem": "通用 LLM 问答会生成无依据的项目事实", "change": "五分类路由 + 空召回拒答分支（无检索即无生成）", "result": "TAR 8/10 · 可答率 75%（160 条）" },
+    { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "problem": "静态筛查推理不可读、不可审计", "change": "三段式工作台（检测 → 红蓝 → Judge）+ 失败聚类根因", "result": "55 用例 · 拦截 83-88% · 漏杀 0%" },
+    { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "problem": "选题分析零散、难复用", "change": "固化 8 阶段流程 + 诚实护栏（无数据写「没有」）", "result": "12 案例 · 日更 2 篇" }
   ]
 }
