@@ -1,10 +1,10 @@
 {
   "projects": [
-    { "slug": "dancelog", "name": "DanceLog", "status": "live", "oneLiner": "一键记录的本地舞蹈日志 · 占全部下载 82%", "metric": { "value": "2.97%", "label": "转化" } },
-    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "oneLiner": "可审计的 AI 本地音乐资产链", "metric": { "value": "0.84%", "label": "转化" } },
-    { "slug": "sitepilot", "name": "SitePilot", "status": "live", "oneLiner": "餐厅选址的可解释评估工具", "metric": { "value": "143", "label": "测试" } },
-    { "slug": "qa-assistant", "name": "QA 助手", "status": "live", "oneLiner": "只说有据可查的话的作品集问答助手", "metric": { "value": "8/10", "label": "TAR" } },
-    { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "oneLiner": "三种范式的 LLM 内容安全评测", "metric": { "value": "0%", "label": "误杀" } },
-    { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "oneLiner": "AI 产品雷达「ShipLog」选题分析工作流", "metric": { "value": "12", "label": "案例" } }
+    { "slug": "dancelog", "name": "DanceLog", "status": "live", "oneLiner": "一键记录的本地优先舞蹈日志", "result": "转化 2.97%" },
+    { "slug": "freestyle", "name": "Freestyle Challenge", "status": "live", "oneLiner": "可审计的 AI 本地音乐资产链", "result": "转化 0.84%" },
+    { "slug": "sitepilot", "name": "SitePilot", "status": "live", "oneLiner": "餐厅选址的可解释评估工具", "result": "143 项测试" },
+    { "slug": "qa-assistant", "name": "QA 助手", "status": "live", "oneLiner": "只说有据可查的话的问答助手", "result": "TAR 8/10" },
+    { "slug": "safety-sandbox", "name": "内容安全评测工作台", "status": "demo", "oneLiner": "三种范式的 LLM 内容安全评测", "result": "误杀 0%" },
+    { "slug": "xhs-workflow", "name": "小红书图文工作流", "status": "wip", "oneLiner": "AI 产品雷达「ShipLog」选题分析工作流", "result": "12 案例" }
   ]
 }

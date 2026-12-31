@@ -21,46 +21,77 @@
     return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
   }
 
+  function fmt(v) {
+    return (v === undefined || v === null || v === 0 || v === '') ? '—' : v;
+  }
+
   async function loadJSON(url) {
     var r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('加载失败: ' + url);
     return r.json();
   }
 
-  function renderHome(site, idx) {
+  function kpiCards(items) {
+    return '<div class="kpi-row">' + items.map(function (k) {
+      return '<div class="kpi"><div class="v">' + esc(fmt(k.v)) + '</div><div class="l">' + esc(k.l) + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderHome(site, idx, asc, xhs) {
     document.title = site.name + ' · 作品集';
 
-    var m = site.appMetrics;
-    var nums = [
-      { v: m.liveApps, l: '上架 App' },
-      { v: m.downloads, l: m.window + '下载' },
-      { v: m.conversion, l: '转化率' },
-      { v: String(idx.projects.length), l: '项目' }
+    document.getElementById('hero').innerHTML =
+      '<div class="hero-top"><span class="name">' + esc(site.name) + '</span><span class="title">' + esc(site.title) + '</span></div>' +
+      '<p class="tagline">' + rich(site.tagline) + '</p>';
+
+    var t = asc.totals || {};
+    var ascItems = [
+      { v: asc.liveAppCount, l: '在架 App' },
+      { v: t.downloadsWindow, l: '下载（' + (asc.windowDays || 90) + ' 天）' },
+      { v: t.impressionsWindow, l: '曝光' },
+      { v: (t.conversionPct != null ? t.conversionPct + '%' : '—'), l: '转化率' }
+    ];
+    var xhsItems = [
+      { v: xhs.views, l: '曝光量' },
+      { v: xhs.impressions, l: '累计曝光量' },
+      { v: xhs.readSeconds, l: '阅读时长' },
+      { v: xhs.likes, l: '点赞量' }
     ];
 
-    document.getElementById('hero').innerHTML =
-      '<div class="name">' + esc(site.name) + '</div>' +
-      '<div class="title">' + esc(site.title) + '</div>' +
-      '<p class="tagline">' + rich(site.tagline) + '</p>' +
-      '<div class="big-nums">' + nums.map(function (n) {
-        return '<div class="big-num"><div class="v">' + esc(n.v) + '</div><div class="l">' + esc(n.l) + '</div></div>';
-      }).join('') + '</div>' +
-      '<div class="tags">' + site.abilities.map(function (a) {
-        return '<span class="tag">' + esc(a) + '</span>';
-      }).join('') + '</div>';
+    document.getElementById('board').innerHTML =
+      '<div class="board-card">' +
+        '<div class="board-title">苹果商店数据看板</div>' +
+        kpiCards(ascItems) +
+        '<div class="chart-wrap" id="asc-chart"></div>' +
+      '</div>' +
+      '<div class="board-card">' +
+        '<div class="board-title">小红书数据看板</div>' +
+        kpiCards(xhsItems) +
+        '<div class="chart-wrap" id="xhs-chart"></div>' +
+        (xhs.updatedAt === '待补充' ? '<p class="board-note">数据待补充 · 从小红书创作服务平台导出后填入</p>' : '') +
+      '</div>';
+
+    if (asc.daily && asc.daily.dates && asc.daily.dates.length) {
+      ChartLib.drawChart(document.getElementById('asc-chart'), asc.daily, { cumulative: true, colors: ['#0A2E5C', '#5E8FBE', '#B4762F'] });
+    }
+    if (xhs.daily && xhs.daily.dates && xhs.daily.dates.length) {
+      ChartLib.drawChart(document.getElementById('xhs-chart'), xhs.daily, { cumulative: true, colors: ['#D85A30', '#0A2E5C'] });
+    }
 
     var html = '';
     STATUS_ORDER.forEach(function (s) {
       var items = idx.projects.filter(function (p) { return p.status === s.key; });
       if (!items.length) return;
-      html += '<div class="group"><div class="group-label">' + s.label + '</div>';
+      html += '<div class="group"><div class="group-label">' + s.label + '</div>' +
+        '<table class="ptable"><thead><tr><th>项目</th><th>概述</th><th>结果</th></tr></thead><tbody>';
       items.forEach(function (p) {
-        html += '<a class="project-card" href="project.html?slug=' + encodeURIComponent(p.slug) + '">' +
-          '<div class="left"><div class="name">' + esc(p.name) + '</div><div class="one-liner">' + esc(p.oneLiner) + '</div></div>' +
-          '<div class="metric"><div class="v">' + esc(p.metric.value) + '</div><div class="l">' + esc(p.metric.label) + '</div></div>' +
-          '</a>';
+        html += '<tr>' +
+          '<td class="name"><a href="project.html?slug=' + encodeURIComponent(p.slug) + '">' + esc(p.name) + '</a></td>' +
+          '<td class="one-liner">' + esc(p.oneLiner) + '</td>' +
+          '<td class="result">' + esc(p.result) + '</td>' +
+          '</tr>';
       });
-      html += '</div>';
+      html += '</tbody></table></div>';
     });
     document.getElementById('projects').innerHTML = html;
   }
@@ -113,8 +144,12 @@
       document.getElementById('project').innerHTML = '<p>项目加载失败：' + esc(err.message) + '</p>';
     });
   } else {
-    Promise.all([loadJSON('data/site.json'), loadJSON('data/projects.json')])
-      .then(function (r) { renderHome(r[0], r[1]); })
+    Promise.all([
+      loadJSON('data/site.json'),
+      loadJSON('data/projects.json'),
+      loadJSON('data/asc-metrics.json'),
+      loadJSON('data/xhs-metrics.json')
+    ]).then(function (r) { renderHome(r[0], r[1], r[2], r[3]); })
       .catch(function (err) {
         document.body.innerHTML = '<p style="padding:40px;">数据加载失败：' + esc(err.message) + '</p>';
       });

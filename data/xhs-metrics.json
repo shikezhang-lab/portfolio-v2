@@ -1,0 +1,15 @@
+{
+  "updatedAt": "待补充",
+  "impressions": 0,
+  "views": 0,
+  "readSeconds": 0,
+  "likes": 0,
+  "note": "数据从小红书创作服务平台手动导出后填入；小红书无个人开放 API",
+  "daily": {
+    "dates": [],
+    "series": [
+      { "key": "impressions", "name": "曝光量", "values": [] },
+      { "key": "likes", "name": "点赞量", "values": [] }
+    ]
+  }
+}
