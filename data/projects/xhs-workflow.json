@@ -12,7 +12,7 @@
   "aiNative": {
     "stack": "Agent 信息搜集 + 人工筛选看板 + Canva MCP + 记录落盘",
     "boundary": "确定性：Phase 0-8 流程、诚实护栏、评分尺子；概率：Agent 初筛",
-    "whyNotPrompt": "需多源检索 + 数据看板 + 事实核对，单 prompt 无法保证诚实边界"
+    "whyNotPrompt": "需多源检索 + 数据看板 + 事实核对，单次提示词无法保证诚实边界"
   },
   "versions": [
     { "version": "v1", "change": "固定模板 · 首图单图大字", "reason": "先跑通流程，验证选题分析需求" },

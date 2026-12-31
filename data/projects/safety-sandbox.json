@@ -12,7 +12,7 @@
   "aiNative": {
     "stack": "Coze + 多模型（豆包 / GLM / MiniMax / Qwen）+ SSE 流式",
     "boundary": "确定性：结构化解析 verdict/score、报告导出；概率：模型判定",
-    "whyNotPrompt": "需评测多模型 + 结构化打分 + 流式过程，单次 prompt 做不到可审计"
+    "whyNotPrompt": "需评测多模型 + 结构化打分 + 流式过程，单次提示词做不到可审计"
   },
   "versions": [
     { "version": "v1.0", "change": "三段式工作台（检测 → 红蓝 → Judge）+ 失败聚类根因", "reason": "静态筛查不可审计的痛点" }
@@ -24,9 +24,9 @@
       { "label": "误杀率", "value": "0%" },
       { "label": "用例", "value": "55" }
     ],
-    "limitation": "7 个真实模型 × 55 条合成用例，不外推真实线上效果；Demo 阶段无生产数据"
+    "limitation": "7 个真实模型 × 55 条合成用例，不外推真实线上效果；演示阶段无生产数据"
   },
-  "nextStep": "改切口：Demo 验证了工作台形态，若有真实风控需求可产品化，否则作为 AI-native 能力展示",
+  "nextStep": "改切口：演示验证了工作台形态，若有真实风控需求可产品化，否则作为 AI 原生能力展示",
   "evidence": [
     { "label": "在线演示", "url": "https://safetysandbox.coze.site", "external": true }
   ],

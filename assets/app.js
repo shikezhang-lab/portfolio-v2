@@ -3,7 +3,7 @@
 
   var STATUS_ORDER = [
     { key: 'live', label: 'App Store 已上线' },
-    { key: 'demo', label: '内部工具 / 评测 Demo' },
+    { key: 'demo', label: '内部工具 / 评测' },
     { key: 'wip', label: '进行中' }
   ];
   var STATUS_LABEL = {};
@@ -121,11 +121,11 @@
         '<div class="field"><span class="field-label">明确不做</span><span class="field-text">' + esc(p.pain.nonGoals) + '</span></div>' +
       '</div></div>';
 
-    var ai = '<div class="block">' + blockTitle(2, 'AI-native 架构与确定性兜底') +
+    var ai = '<div class="block">' + blockTitle(2, 'AI 原生架构与确定性兜底') +
       '<div class="field-list">' +
         '<div class="field"><span class="field-label">技术栈</span><span class="field-text">' + esc(p.aiNative.stack) + '</span></div>' +
         '<div class="field"><span class="field-label">确定性 vs 概率</span><span class="field-text">' + esc(p.aiNative.boundary) + '</span></div>' +
-        '<div class="field"><span class="field-label">为什么不用纯 Prompt</span><span class="field-text">' + esc(p.aiNative.whyNotPrompt) + '</span></div>' +
+        '<div class="field"><span class="field-label">为什么不用纯提示词</span><span class="field-text">' + esc(p.aiNative.whyNotPrompt) + '</span></div>' +
       '</div></div>';
 
     var ver = '<div class="block">' + blockTitle(3, '版本迭代与取舍轨迹') +
