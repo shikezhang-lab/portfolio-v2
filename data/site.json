@@ -1,8 +1,8 @@
 {
   "name": "张诗可",
   "title": "AI 产品经理 · 独立开发者",
-  "tagline": "从痛点分析到版本迭代，全程可核验。",
-  "abilities": ["痛点分析", "需求管理", "优先级管理", "版本迭代管理", "用户体验设计", "AI native", "逻辑性", "行动力"],
+  "tagline": "从 0 到 1 上线 **3 款 iOS App**，验证出正向转化信号",
+  "abilities": ["痛点分析", "需求管理", "优先级管理", "版本迭代管理", "用户体验设计", "AI native"],
   "appMetrics": {
     "liveApps": "3",
     "downloads": "51",
@@ -10,15 +10,5 @@
     "conversion": "2.2%",
     "window": "90 天",
     "note": "数据每日自动同步自 App Store Connect"
-  },
-  "xhs": {
-    "label": "小红书图文工作流",
-    "sub": "「AI 产品雷达 · ShipLog」选题分析工作流",
-    "metrics": [
-      { "label": "已分析产品", "value": "12" },
-      { "label": "工作流阶段", "value": "8" },
-      { "label": "诚实护栏", "value": "内置" }
-    ],
-    "note": "工作流真实产出，来自本地案例与统计目录"
   }
 }

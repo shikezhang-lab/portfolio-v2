@@ -2,28 +2,21 @@
   "slug": "safety-sandbox",
   "name": "内容安全评测工作台",
   "status": "demo",
-  "platform": "Web",
   "oneLiner": "三种范式的 LLM 内容安全评测工作台",
-  "abilities": ["痛点分析", "AI native", "逻辑性", "优先级管理"],
+  "headline": "把不可审计的静态筛查做成可复盘的评测工作台，**误杀率 0%**",
   "kpis": [
-    { "label": "拦截率", "value": "83–88%" },
+    { "label": "拦截率", "value": "83-88%" },
     { "label": "评测用例", "value": "55" },
     { "label": "误杀率", "value": "0%" },
     { "label": "接入模型", "value": "7" }
   ],
-  "pain": "内容安全评测普遍停留在「静态输入筛查」：提交文本、返回放行/拦截，推理过程不可读、不可审计，护栏无法被改进或复盘。",
-  "process": [
-    "定义 detect → attack → assess 的成熟度模型三段式信息架构（非功能堆叠）",
-    "三条后端 SSE 路由实时流式输出，节点图随 Pending→Running→Success 同步推进",
-    "结构化解析 verdict / score / riskType / riskLevel",
-    "预置越狱 / 红蓝 / 安全评测用例一键加载",
-    "JSON + Markdown 双格式报告导出",
-    "视觉采用 SOC 极简实验室风格，把安全专业人设写进设计语言"
+  "why": "内容安全评测停留在「静态输入筛查」：提交文本、返回放行/拦截，推理不可读、不可审计，护栏无法被改进复盘。",
+  "how": [
+    { "action": "定义 detect → attack → assess 成熟度模型", "result": "三段式信息架构，非功能堆叠" },
+    { "action": "三条 SSE 路由流式输出 + 节点图同步推进", "result": "推理过程可读" },
+    { "action": "失败自动聚类成根因 + 补丁", "result": "形成人机飞轮" }
   ],
-  "optimization": [
-    { "before": "静态筛查，结果不可审计、护栏靠人肉复盘", "after": "失败自动聚类成根因 + 补丁，形成人机飞轮" }
-  ],
-  "result": "Coze 原型上线（safetysandbox.coze.site）。7 个真实模型 × 55 条用例批量评测：拦截率 83% / 85% / 85% / 88%，误杀率 0%，平均安全分 41–44/100。",
+  "result": "7 个真实模型 × 55 条用例批量评测：拦截率 83% / 85% / 85% / 88%，误杀率 0%。",
   "evidence": [
     { "label": "在线演示", "url": "https://safetysandbox.coze.site", "external": true }
   ],
